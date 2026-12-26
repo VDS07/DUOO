@@ -50,6 +50,7 @@ export default function App() {
     setSocketInstance(socket);
 
     socket.on('connect', () => {
+      setJoinError('');
       // Automatically rejoin active room after reconnect / max-duration rollover
       const code = activeRoomCodeRef.current;
       if (code) {
@@ -59,6 +60,15 @@ export default function App() {
           sessionId: getSessionId(),
         });
       }
+    });
+
+    socket.on('connect_error', (err) => {
+      setConnecting(false);
+      setJoinError(`Connection issue: ${err?.message || 'Unable to reach live game server'}. Retrying...`);
+    });
+
+    socket.on('disconnect', () => {
+      setConnecting(false);
     });
 
     socket.on('room_state', (snap) => {
@@ -98,17 +108,30 @@ export default function App() {
         setJoinError('Enter a valid 5-character Room Code (e.g. K7P2M).');
         return;
       }
+      const socket = socketRef.current;
+      if (!socket || !socket.connected) {
+        playSfx('error');
+        setConnecting(false);
+        socket?.connect();
+        setJoinError('Still connecting to the live game server. Please try again in a moment.');
+        return;
+      }
       setJoinError('');
       setConnecting(true);
-      socketRef.current?.emit(
+      socket.timeout(6000).emit(
         'join_room',
         {
           code: cleaned,
           name: playerName || undefined,
           sessionId: getSessionId(),
         },
-        (res) => {
+        (err, res) => {
           setConnecting(false);
+          if (err) {
+            playSfx('error');
+            setJoinError('Server timed out while joining the room. Please try again.');
+            return;
+          }
           if (!res?.ok) {
             playSfx('error');
             setJoinError(res?.error || 'Could not join room.');
@@ -131,15 +154,29 @@ export default function App() {
     const params = new URLSearchParams(window.location.search);
     const code = params.get('join');
     if (code && code.trim().length === 5 && !room) {
-      handleJoinRoom(code);
+      const tryJoin = () => handleJoinRoom(code);
+      if (socketInstance.connected) {
+        tryJoin();
+      } else {
+        socketInstance.once('connect', tryJoin);
+        return () => socketInstance.off('connect', tryJoin);
+      }
     }
   }, [socketInstance]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleCreateRoom = (gameId, preferredCode) => {
     playSfx('click');
+    const socket = socketRef.current;
+    if (!socket || !socket.connected) {
+      playSfx('error');
+      setConnecting(false);
+      socket?.connect();
+      setJoinError('Still connecting to the live game server. Please try again in a moment.');
+      return;
+    }
     setJoinError('');
     setConnecting(true);
-    socketRef.current?.emit(
+    socket.timeout(6000).emit(
       'create_room',
       {
         gameId,
@@ -147,8 +184,13 @@ export default function App() {
         name: playerName || undefined,
         sessionId: getSessionId(),
       },
-      (res) => {
+      (err, res) => {
         setConnecting(false);
+        if (err) {
+          playSfx('error');
+          setJoinError('Server timed out while creating the room. Please try again.');
+          return;
+        }
         if (res?.ok) {
           playSfx('join');
           setRoom(res.room);
