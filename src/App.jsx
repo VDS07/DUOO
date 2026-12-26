@@ -36,7 +36,7 @@ export default function App() {
     savePlayerName(name);
   };
 
-  // Initialize Socket.IO connection (Vercel Functions compatible: websocket transport + /api/socket-io/socket.io path)
+  // Initialize Socket.IO connection over WebSocket transport
   useEffect(() => {
     const socket = io(window.location.origin, {
       path: '/api/socket-io/socket.io',

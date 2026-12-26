@@ -33,28 +33,3 @@ npm start
 ```
 
 Open `http://localhost:3000` in two browser tabs (or on two devices on the same Wi-Fi network!). Click **Play Now** on tab 1 to get a room code, then enter the code on tab 2 (or paste the invite link).
-
-## Deploy on Vercel
-
-This repo is pre-configured for **Vercel** with `vercel.json`, `api/socket-io.js` (Socket.IO over WebSockets on Fluid Compute), and `api/health.js`.
-
-1. Push this folder to a GitHub/GitLab/Bitbucket repository (`.gitignore` already excludes `node_modules/`, `dist/`, and `.vercel/`).
-2. Import the repository at [vercel.com/new](https://vercel.com/new) — Vercel auto-detects `vercel.json`:
-   - **Framework:** Vite
-   - **Build Command:** `npm run build`
-   - **Output Directory:** `dist`
-   - **Socket.IO Function:** `api/socket-io.js` (`maxDuration: 300`, path `/api/socket-io/socket.io`, `transports: ['websocket']`)
-3. Click **Deploy**!
-
-> **Note on scaling multiplayer rooms on Vercel:** Rooms are currently stored in-memory (`Map`), which works on a single warm Fluid Compute instance for testing and small demos. Because Vercel Functions do not guarantee instance affinity across connections, for reliable multi-instance production rooms, connect an external store such as **Upstash Redis** from the Vercel Marketplace.
-
-You can also deploy via the Vercel CLI:
-```bash
-npm i -g vercel
-vercel --prod
-```
-
-## Host on a Single Node Server (Alternative)
-
-If you prefer a single persistent process with in-memory rooms:
-- **Render.com / Railway.app / Fly.io**: Build Command `npm install && npm run build`, Start Command `npm start`.
