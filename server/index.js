@@ -16,7 +16,8 @@ app.use(express.json());
 
 const server = http.createServer(app);
 const io = new Server(server, {
-  path: '/api/socket-io/socket.io',
+  path: '/api/socket-io',
+  addTrailingSlash: false,
   cors: {
     origin: '*',
     methods: ['GET', 'POST'],

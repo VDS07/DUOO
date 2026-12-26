@@ -39,7 +39,8 @@ export default function App() {
   // Initialize Socket.IO connection over WebSocket transport
   useEffect(() => {
     const socket = io(window.location.origin, {
-      path: '/api/socket-io/socket.io',
+      path: '/api/socket-io',
+      addTrailingSlash: false,
       transports: ['websocket'],
       autoConnect: true,
       reconnection: true,

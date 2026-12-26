@@ -4,12 +4,15 @@ import { createRoomStore, attachSocketHandlers } from '../server/socketHandler.j
 
 const rooms = createRoomStore();
 const server = http.createServer((_req, res) => {
-  res.writeHead(200, { 'Content-Type': 'application/json' });
-  res.end(JSON.stringify({ ok: true, rooms: rooms.size, transport: 'websocket' }));
+  if (!res.headersSent) {
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ ok: true, rooms: rooms.size, transport: 'websocket' }));
+  }
 });
 
 const io = new Server(server, {
-  path: '/api/socket-io/socket.io',
+  path: '/api/socket-io',
+  addTrailingSlash: false,
   cors: {
     origin: '*',
     methods: ['GET', 'POST'],
