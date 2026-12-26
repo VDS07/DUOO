@@ -1,0 +1,277 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DuoCode — Word Guess Arcade K7P2M</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#1A1400',
+        'gold': '#FFE600',
+        'on-gold': '#0D0B18',
+        'light-primary': '#B80038',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D9164B',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4338CA',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#4F46E5',
+        'light-on-secondary-container': '#FFFFFF',
+        'light-tertiary': '#006B75',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00838F',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFDF7',
+        'light-on-background': '#0D0B18',
+        'light-surface': '#FFFDF7',
+        'light-surface-dim': '#E8E4D8',
+        'light-surface-bright': '#FFFDF7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F4EB',
+        'light-surface-container': '#EFECE2',
+        'light-surface-container-high': '#E7E3D7',
+        'light-surface-container-highest': '#DFDBD0',
+        'light-on-surface': '#0D0B18',
+        'light-surface-variant': '#FFDADA',
+        'light-on-surface-variant': '#4A4458',
+        'light-outline': '#7A738A',
+        'light-outline-variant': '#0D0B18',
+        'light-inverse-surface': '#161326',
+        'light-inverse-on-surface': '#FFFDF7',
+        'light-inverse-primary': '#FF7A9E',
+        'dark-primary': '#FF7A9E',
+        'dark-on-primary': '#59001A',
+        'dark-primary-container': '#D9164B',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#A5B4FC',
+        'dark-on-secondary': '#1E1B4B',
+        'dark-secondary-container': '#4F46E5',
+        'dark-on-secondary-container': '#FFFFFF',
+        'dark-tertiary': '#00F0FF',
+        'dark-on-tertiary': '#00363B',
+        'dark-tertiary-container': '#007D87',
+        'dark-on-tertiary-container': '#FFFFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0D0B18',
+        'dark-on-background': '#FFFDF7',
+        'dark-surface': '#0D0B18',
+        'dark-surface-dim': '#080610',
+        'dark-surface-bright': '#2A2542',
+        'dark-surface-container-lowest': '#080610',
+        'dark-surface-container-low': '#161326',
+        'dark-surface-container': '#1E1A33',
+        'dark-surface-container-high': '#272240',
+        'dark-surface-container-highest': '#312B4F',
+        'dark-on-surface': '#FFFDF7',
+        'dark-surface-variant': '#272240',
+        'dark-on-surface-variant': '#C7C2DB',
+        'dark-outline': '#8C85A6',
+        'dark-outline-variant': '#383159',
+        'dark-inverse-surface': '#FFFDF7',
+        'dark-inverse-on-surface': '#161326',
+        'dark-inverse-primary': '#D9164B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Bangers"', 'sans-serif'],
+        'headline': ['"Bangers"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['54px', { lineHeight: '58px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['38px', { lineHeight: '42px', letterSpacing: '1px', fontWeight: '400' }],
+        'headline-lg': ['38px', { lineHeight: '42px', letterSpacing: '1px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0.8px', fontWeight: '400' }],
+        'headline-md': ['26px', { lineHeight: '30px', letterSpacing: '0.8px', fontWeight: '400' }],
+        'headline-sm': ['20px', { lineHeight: '24px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['26px', { lineHeight: '30px', letterSpacing: '2px', fontWeight: '700' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '1px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .spider-halftone {
+      background-color: #0D0B18;
+      background-image:
+        radial-gradient(rgba(0, 240, 255, 0.14) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(217, 22, 75, 0.18) 1.5px, transparent 1.5px);
+      background-size: 20px 20px;
+      background-position: 0 0, 10px 10px;
+    }
+    .spider-glitch-text { text-shadow: -2px 2px 0 #00F0FF, 2px -2px 0 #D9164B; }
+    .comic-shadow-cyan { box-shadow: 6px 6px 0 #00F0FF; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface antialiased">
+  <div class="min-h-[1024px] flex flex-col justify-between spider-halftone" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="sticky top-0 z-20 border-b-[3px] border-dark-on-surface bg-dark-surface-container-lowest">
+      <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-gutter-md px-page-margin py-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../lobby/GameLobby.html" class="inline-flex items-center gap-1 rounded-sm border-2 border-dark-on-surface bg-dark-surface-container px-3 py-1.5 font-label text-label-md text-dark-on-surface hover:bg-dark-surface-container-high">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md">Lobby</span>
+          </a>
+          <div class="flex items-center gap-2 rounded-sm border-2 border-dark-on-surface bg-dark-surface-container-low px-3 py-1.5">
+            <span class="font-mono text-mono-md text-dark-tertiary tabular-nums" data-design-text-token="mono-md">K7P2M</span>
+            <button id="room-copy-btn" type="button" class="font-label text-label-sm text-dark-on-surface-variant hover:text-dark-on-surface">
+              <span id="room-copy-text" data-design-text-token="label-sm">Copy</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="flex items-center gap-2 rounded-sm border-2 border-dark-on-surface bg-dark-primary-container px-3 py-1 text-dark-on-primary-container">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Maya</span>
+            <span class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">3/5</span>
+          </div>
+          <span class="font-headline text-headline-sm text-gold" data-design-text-token="headline-sm">VS</span>
+          <div class="flex items-center gap-2 rounded-sm border-2 border-dark-on-surface bg-dark-secondary-container px-3 py-1 text-dark-on-secondary-container">
+            <span class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">2/5</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Liam</span>
+          </div>
+        </div>
+
+        <a href="../victory/PostGameVictory.html" class="inline-flex items-center gap-1 rounded-sm border-2 border-dark-on-surface bg-gold px-4 py-1.5 font-headline text-headline-sm text-on-gold shadow-[3px_3px_0_#D9164B] transition-transform hover:-translate-y-0.5">
+          <span data-design-text-token="headline-sm">END MATCH</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-4xl flex-1 px-page-margin py-gutter-lg flex flex-col justify-center">
+      <div class="w-full rounded-sm border-[4px] border-dark-on-surface bg-dark-surface-container-high shadow-[8px_8px_0_#00F0FF] overflow-hidden">
+        <div class="border-b-[4px] border-dark-on-surface bg-dark-surface-container-lowest px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="h-3 w-3 rounded-full border-2 border-dark-on-surface bg-dark-primary-container" aria-hidden="true"></span>
+            <span class="h-3 w-3 rounded-full border-2 border-dark-on-surface bg-gold" aria-hidden="true"></span>
+            <span class="h-3 w-3 rounded-full border-2 border-dark-on-surface bg-dark-tertiary" aria-hidden="true"></span>
+            <span class="font-headline text-headline-md text-dark-on-surface spider-glitch-text" data-design-text-token="headline-md">DUOCODE ARCADE · WORD RACE</span>
+          </div>
+          <span class="rounded-sm border-2 border-dark-on-surface bg-gold px-2.5 py-0.5 font-mono text-label-sm text-on-gold" data-design-text-token="label-sm">5-LETTER DUEL</span>
+        </div>
+
+        <div class="p-gutter-md sm:p-gutter-lg bg-dark-surface-container-high">
+          <div class="relative rounded-sm border-[3px] border-dark-on-surface bg-dark-surface-container-lowest p-gutter-md sm:p-gutter-lg shadow-[inset_0_0_0_2px_#383159]">
+            <section class="flex flex-col items-center gap-gutter-md">
+              <div class="flex items-center justify-between w-full max-w-md">
+                <h1 class="font-headline text-headline-lg text-dark-on-surface spider-glitch-text" data-design-text-token="headline-lg">WORD GUESS</h1>
+                <span class="-rotate-2 rounded-sm border-2 border-dark-on-surface bg-dark-tertiary-container px-3 py-1 font-mono text-label-md text-dark-on-tertiary-container" data-design-text-token="label-md">RACE TO SOLVE</span>
+              </div>
+
+              <article class="w-full max-w-md rounded-sm border-[3px] border-dark-on-surface bg-dark-surface-container-low p-gutter-md comic-shadow-cyan flex flex-col gap-gutter-md">
+                <div class="grid grid-cols-5 gap-2">
+                  <div class="aspect-square rounded-sm border-2 border-dark-on-surface bg-success text-on-success flex items-center justify-center font-headline text-headline-md">S</div>
+                  <div class="aspect-square rounded-sm border-2 border-dark-on-surface bg-dark-surface-container text-dark-on-surface flex items-center justify-center font-headline text-headline-md">P</div>
+                  <div class="aspect-square rounded-sm border-2 border-dark-on-surface bg-gold text-on-gold flex items-center justify-center font-headline text-headline-md">A</div>
+                  <div class="aspect-square rounded-sm border-2 border-dark-on-surface bg-dark-surface-container text-dark-on-surface flex items-center justify-center font-headline text-headline-md">R</div>
+                  <div class="aspect-square rounded-sm border-2 border-dark-on-surface bg-success text-on-success flex items-center justify-center font-headline text-headline-md">K</div>
+                  <div class="aspect-square rounded-sm border-2 border-dark-on-surface bg-success text-on-success flex items-center justify-center font-headline text-headline-md">S</div>
+                  <div class="aspect-square rounded-sm border-2 border-dark-on-surface bg-success text-on-success flex items-center justify-center font-headline text-headline-md">T</div>
+                  <div class="aspect-square rounded-sm border-2 border-dark-on-surface bg-success text-on-success flex items-center justify-center font-headline text-headline-md">A</div>
+                  <div class="aspect-square rounded-sm border-2 border-dark-on-surface bg-dark-surface-container text-dark-on-surface flex items-center justify-center font-headline text-headline-md">C</div>
+                  <div class="aspect-square rounded-sm border-2 border-dark-on-surface bg-success text-on-success flex items-center justify-center font-headline text-headline-md">K</div>
+                  <div class="aspect-square rounded-sm border-2 border-dark-on-surface bg-dark-surface-container-lowest"></div>
+                  <div class="aspect-square rounded-sm border-2 border-dark-on-surface bg-dark-surface-container-lowest"></div>
+                  <div class="aspect-square rounded-sm border-2 border-dark-on-surface bg-dark-surface-container-lowest"></div>
+                  <div class="aspect-square rounded-sm border-2 border-dark-on-surface bg-dark-surface-container-lowest"></div>
+                  <div class="aspect-square rounded-sm border-2 border-dark-on-surface bg-dark-surface-container-lowest"></div>
+                </div>
+                <form id="wg-form" class="flex items-center gap-gutter-xs">
+                  <label class="sr-only" for="wg-input">5-letter guess</label>
+                  <input id="wg-input" type="text" maxlength="5" placeholder="5-LETTER WORD" class="w-full rounded-sm border-2 border-dark-on-surface bg-dark-surface-container px-3 py-2 font-mono text-mono-md uppercase text-dark-on-surface placeholder:text-dark-on-surface-variant">
+                  <button type="submit" class="rounded-sm border-2 border-dark-on-surface bg-dark-primary-container px-4 py-2 font-headline text-headline-sm text-dark-on-primary-container">GUESS</button>
+                </form>
+              </article>
+            </section>
+          </div>
+        </div>
+
+        <div class="border-t-[4px] border-dark-on-surface bg-dark-surface-container px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md" aria-hidden="true">
+            <div class="flex items-center gap-2"><div class="h-8 w-8 rounded-full border-2 border-dark-on-surface bg-dark-surface-container-lowest flex items-center justify-center"><div class="h-4 w-4 rounded-full border-2 border-dark-on-surface bg-dark-primary-container"></div></div><span class="font-mono text-label-sm text-dark-primary">1P</span></div>
+            <div class="flex items-center gap-1.5"><span class="h-5 w-5 rounded-full border-2 border-dark-on-surface bg-dark-primary-container"></span><span class="h-5 w-5 rounded-full border-2 border-dark-on-surface bg-gold"></span></div>
+          </div>
+          <div class="rounded-sm border-2 border-dark-on-surface bg-dark-surface-container-lowest px-3 py-1 flex items-center gap-2">
+            <span class="h-3.5 w-1.5 rounded-sm bg-dark-primary-container" aria-hidden="true"></span>
+            <span class="font-mono text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">COIN · 2P READY</span>
+          </div>
+          <div class="flex items-center gap-gutter-md" aria-hidden="true">
+            <div class="flex items-center gap-1.5"><span class="h-5 w-5 rounded-full border-2 border-dark-on-surface bg-dark-tertiary"></span><span class="h-5 w-5 rounded-full border-2 border-dark-on-surface bg-dark-secondary-container"></span></div>
+            <div class="flex items-center gap-2"><span class="font-mono text-label-sm text-dark-tertiary">2P</span><div class="h-8 w-8 rounded-full border-2 border-dark-on-surface bg-dark-surface-container-lowest flex items-center justify-center"><div class="h-4 w-4 rounded-full border-2 border-dark-on-surface bg-dark-tertiary"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      document.getElementById('room-copy-btn').addEventListener('click', function () {
+        if (navigator.clipboard) navigator.clipboard.writeText('K7P2M').catch(function () {});
+        document.getElementById('room-copy-text').textContent = 'Copied!';
+        setTimeout(function () { document.getElementById('room-copy-text').textContent = 'Copy'; }, 1500);
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #0D0B18;
+    color: #FFFDF7;
+    font-family: 'Instrument Sans', sans-serif;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+/* Signature Spider-Verse Ben-Day Halftone Background */
+.spider-halftone {
+  background-color: #0D0B18;
+  background-image:
+    radial-gradient(rgba(0, 240, 255, 0.14) 1.5px, transparent 1.5px),
+    radial-gradient(rgba(217, 22, 75, 0.18) 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+}
+
+.comic-card-halftone {
+  background-image: radial-gradient(rgba(255, 230, 0, 0.08) 1.5px, transparent 1.5px);
+  background-size: 12px 12px;
+}
+
+/* Chromatic Offset Spider-Verse Headline */
+.spider-glitch-text {
+  text-shadow: -3px 3px 0 #00F0FF, 3px -2px 0 #D9164B;
+}
+
+.spider-glitch-sm {
+  text-shadow: -2px 2px 0 #00F0FF, 2px -2px 0 #D9164B;
+}
+
+/* Tactile Comic Button Press */
+.comic-btn {
+  transition: transform 100ms ease-out, box-shadow 100ms ease-out, background-color 120ms ease-out;
+}
+.comic-btn:hover:not(:disabled) {
+  transform: translate(-1px, -2px);
+}
+.comic-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+}
+
+/* Custom Comic Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #080610;
+}
+::-webkit-scrollbar-thumb {
+  background: #383159;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00F0FF;
+}
+
+/* Memory Card 3D Flip */
+.perspective-1000 {
+  perspective: 1000px;
+}
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Animated halftone vignette glow */
+.arena-radial-glow {
+  background: radial-gradient(circle at 50% 30%, rgba(79, 70, 229, 0.22), transparent 60%),
+              radial-gradient(circle at 80% 75%, rgba(217, 22, 75, 0.14), transparent 55%),
+              radial-gradient(circle at 15% 80%, rgba(0, 240, 255, 0.12), transparent 55%);
+}
+
+/* Comic rubber stamp slam animation */
+@keyframes stamp-slam {
+  0% {
+    transform: scale(2.8) rotate(-18deg);
+    opacity: 0;
+  }
+  55% {
+    transform: scale(0.92) rotate(-7deg);
+    opacity: 1;
+  }
+  75% {
+    transform: scale(1.06) rotate(-9deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(-8deg);
+    opacity: 1;
+  }
+}
+
+.animate-stamp-slam {
+  animation: stamp-slam 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.stamp-ink-texture {
+  background-image:
+    radial-gradient(rgba(13, 11, 24, 0.22) 1.5px, transparent 1.5px),
+    radial-gradient(rgba(255, 253, 247, 0.12) 1px, transparent 1px);
+  background-size: 8px 8px;
+  background-position: 0 0, 4px 4px;
+}
