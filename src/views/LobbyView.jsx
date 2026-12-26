@@ -5,6 +5,7 @@ import {
   Check,
   RefreshCw,
   Play,
+  Bot,
   Search,
   Volume2,
   VolumeX,
@@ -18,6 +19,7 @@ export default function LobbyView({
   playerName,
   onNameChange,
   onCreateRoom,
+  onStartBot,
   onJoinRoom,
   joinError,
   muted,
@@ -239,15 +241,25 @@ export default function LobbyView({
                 </div>
               </div>
 
-              <button
-                type="button"
-                disabled={connecting}
-                onClick={() => onCreateRoom(selectedGame.id, previewCode)}
-                className="comic-btn w-full inline-flex items-center justify-center gap-2 rounded-sm border-[3px] border-dark-on-surface bg-dark-primary-container py-3.5 px-6 font-headline text-2xl tracking-wider text-white shadow-comic-sm-gold disabled:opacity-60"
-              >
-                <Play className="h-5 w-5 fill-white" />
-                PLAY NOW
-              </button>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  disabled={connecting}
+                  onClick={() => onCreateRoom(selectedGame.id, previewCode)}
+                  className="comic-btn w-full inline-flex items-center justify-center gap-2 rounded-sm border-[3px] border-dark-on-surface bg-dark-primary-container py-3.5 px-4 font-headline text-2xl tracking-wider text-white shadow-comic-sm-gold disabled:opacity-60"
+                >
+                  <Play className="h-5 w-5 fill-white" />
+                  PLAY 2P
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onStartBot(selectedGame.id)}
+                  className="comic-btn w-full inline-flex items-center justify-center gap-2 rounded-sm border-[3px] border-dark-on-surface bg-dark-secondary-container py-3.5 px-4 font-headline text-2xl tracking-wider text-white shadow-comic-sm-cyan"
+                >
+                  <Bot className="h-5 w-5" />
+                  VS BOT
+                </button>
+              </div>
             </article>
           </div>
         </section>
